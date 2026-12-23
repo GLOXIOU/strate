@@ -1,0 +1,84 @@
+{
+  "name": "strate",
+  "productName": "Strate",
+  "version": "1.0.0",
+  "description": "De l'idée à l'objet imprimé : Claude modélise dans Fusion, Strate règle l'impression et montre le montage.",
+  "author": "GLOXIOU",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "app": "electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "dist": "vite build && electron-builder --win",
+    "icon": "electron scripts/icon.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "clipper-lib": "^6.4.2",
+    "fflate": "^0.8.4",
+    "koffi": "^3.5.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.95.0",
+    "motion": "^15.0.3",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "vite": "^8.4.5",
+    "zustand": "^5.1.1"
+  },
+  "build": {
+    "appId": "fr.gloxiou.strate",
+    "productName": "Strate",
+    "copyright": "GLOXIOU",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "shared/**/*",
+      "bin/**/*",
+      "fusion/Strate/*",
+      "resources/printers.json",
+      "resources/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "bin/**",
+      "package.json",
+      "electron/fusion/keeper.js",
+      "electron/fusion/win32.js",
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Strate",
+      "artifactName": "Strate-Installation-${version}.${ext}"
+    }
+  }
+}

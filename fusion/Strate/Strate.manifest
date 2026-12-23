@@ -1,0 +1,13 @@
+{
+	"autodeskProduct": "Fusion",
+	"type": "addin",
+	"id": "7d0c4f5e-6f0b-4c39-9a42-5b1f7e2a9c11",
+	"author": "GLOXIOU",
+	"description": {
+		"": "Relie Fusion à l'application Strate."
+	},
+	"version": "1.0.0",
+	"runOnStartup": true,
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
